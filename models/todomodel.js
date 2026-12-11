@@ -9,12 +9,7 @@ const todoSchema = new mongoose.Schema(
       maxlength: 100
     },
 
-    description: {
-      type: String,
-      trim: true,
-      maxlength: 500,
-      default: ""
-    },
+   
 
     completed: {
       type: Boolean,

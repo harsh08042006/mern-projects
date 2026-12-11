@@ -11,6 +11,7 @@ app.use(express.urlencoded({ extended: true })); // Parses HTML form inputs into
 app.use(express.static(path.join(__dirname, 'public'))); // Serves CSS/JS from public folder
 app.use('/todo',todor);
 
+app.get('/', (req, res) => res.redirect('/todo/'));
 
 
 

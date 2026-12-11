@@ -24,6 +24,16 @@ const data=  req.body;
     
     res.redirect('/todo/');
 })
+route.delete('/:id', async (req, res) => {
+  try {
+    const deleted = await struct.todo.findByIdAndDelete(req.params.id);
+    if (!deleted) return res.sendStatus(404);
+    res.sendStatus(200);
+  } catch (err) {
+    console.error(err);
+    res.sendStatus(400);
+  }
+});
 
 
 
