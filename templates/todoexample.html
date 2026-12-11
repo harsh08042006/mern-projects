@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #eef2ff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            color: #3730a3;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .task-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .task {
+            flex: 1;
+            min-width: 0;
+            padding: 14px;
+            border: 2px solid #e0e7ff;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .task:focus {
+            border-color: #4f46e5;
+        }
+
+        .add-btn {
+            padding: 14px 20px;
+            background-color: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .add-btn:hover {
+            background-color: #3730a3;
+        }
+
+        .list-heading {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .task-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            gap: 10px;
+        }
+
+        .task-name {
+            color: #333;
+            font-size: 15px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .done-btn {
+            background-color: #16a34a;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .delete-btn {
+            background-color: #dc2626;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .empty {
+            text-align: center;
+            color: #999;
+            padding: 25px;
+        }
+
+        @media(max-width: 450px) {
+            .container {
+                padding: 20px;
+            }
+
+            .task-form {
+                flex-direction: column;
+            }
+
+            .add-btn {
+                width: 100%;
+            }
+
+            .task-item {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="heading">
+            <h1>My Todo List</h1>
+            <p>Organize your tasks and stay productive!</p>
+        </div>
+
+        <form class="task-form" action="/todo1" method="POST">
+
+            <input
+                type="text"
+                name="task"
+                class="task"
+                placeholder="Enter your task..."
+                required
+            >
+
+            <button type="submit" class="add-btn">
+                + Add Task
+            </button>
+
+        </form>
+
+        <div class="list-heading">
+            <h3>My Tasks</h3>
+            <span>3 Tasks</span>
+        </div>
+
+        <div class="list">
+
+            <div class="task-item">
+                <span class="task-name">Learn HTML and CSS</span>
+
+                <div class="actions">
+                    <button class="done-btn">Done</button>
+                    <button class="delete-btn">Delete</button>
+                </div>
+            </div>
+
+            <div class="task-item">
+                <span class="task-name">Practice JavaScript</span>
+
+                <div class="actions">
+                    <button class="done-btn">Done</button>
+                    <button class="delete-btn">Delete</button>
+                </div>
+            </div>
+
+            <div class="task-item">
+                <span class="task-name">Learn Node.js and Express</span>
+
+                <div class="actions">
+                    <button class="done-btn">Done</button>
+                    <button class="delete-btn">Delete</button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
