@@ -8,6 +8,7 @@ const mongoose = require('mongoose');
 const port=3000;
 app.set('view engine','ejs');
 app.use(express.urlencoded({ extended: true })); // Parses HTML form inputs into req.body
+app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public'))); // Serves CSS/JS from public folder
 app.use('/todo',todor);
 

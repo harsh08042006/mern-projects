@@ -34,17 +34,17 @@ route.delete('/:id', async (req, res) => {
     res.sendStatus(400);
   }
 });
-// route.patch('/:id', async(req,res)=>{
-//   try{    
-//   let update= await struct.todo.findByIdAndUpdate(req.params.id,{title:title1});
-//       if(!update) return res.sendStatus(404);
-//       res.sendStatus(202);}
-//     catch(err){
-//      console.error(err);
-//      res.send(400);
-//     }
+route.patch('/:id', async(req,res)=>{
+  try{    
+  let update= await struct.todo.findByIdAndUpdate(req.params.id.trim(),({title:req.body.title}));
+      if(!update) return res.sendStatus(404);
+      res.sendStatus(202);}
+    catch(err){
+     console.error(err);
+     res.send(400);
+    }
 
-// })
+})
 
 
 
